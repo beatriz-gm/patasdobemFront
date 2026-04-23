@@ -1,3 +1,29 @@
+import PetCard from "../../components/PetCard";
+
+const petsMock = [
+  {
+    id: 1,
+    name: "Luna",
+    age: 2,
+    city: "Belo Horizonte",
+    image: "https://placedog.net/500/300?id=1",
+  },
+  {
+    id: 2,
+    name: "Thor",
+    age: 4,
+    city: "São Paulo",
+    image: "https://placedog.net/500/300?id=2",
+  },
+  {
+    id: 3,
+    name: "Mel",
+    age: 1,
+    city: "Rio de Janeiro",
+    image: "https://placedog.net/500/300?id=3",
+  },
+];
+
 export default function Home() {
   return (
     <div className="min-h-screen bg-[#F4F1DE]">
@@ -23,6 +49,18 @@ export default function Home() {
         <button className="bg-[#81B29A] text-white px-6 py-3 rounded-full shadow-md hover:opacity-90 transition">
           Ver pets disponíveis
         </button>
+      </section>
+
+      <section className="px-6 pb-10">
+        <h2 className="text-xl font-semibold text-[#3D405B] mb-4">
+          Pets disponíveis 🐾
+        </h2>
+
+        <div className="grid gap-6 sm:grid-cols-2 md:grid-cols-3">
+          {petsMock.map((pet) => (
+            <PetCard key={pet.id} pet={pet} />
+          ))}
+        </div>
       </section>
 
     </div>
