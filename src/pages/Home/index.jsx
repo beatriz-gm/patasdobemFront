@@ -1,35 +1,36 @@
+import { useEffect, useState } from "react";
+import api from "../../services/api";
 import PetCard from "../../components/PetCard";
 
-const petsMock = [
-  {
-    id: 1,
-    name: "Luna",
-    age: 2,
-    city: "Belo Horizonte",
-    image: "https://placedog.net/500/300?id=1",
-  },
-  {
-    id: 2,
-    name: "Thor",
-    age: 4,
-    city: "São Paulo",
-    image: "https://placedog.net/500/300?id=2",
-  },
-  {
-    id: 3,
-    name: "Mel",
-    age: 1,
-    city: "Rio de Janeiro",
-    image: "https://placedog.net/500/300?id=3",
-  },
-];
-
 export default function Home() {
+
+  const [pets, setPets] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    async function fetchPets() {
+      try {
+        const response = await api.get("/pets");
+
+        setPets(response.data.data);
+      } catch (error) {
+        console.error("Erro ao buscar pets:", error);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    fetchPets();
+  }, []);
+
   return (
     <div className="min-h-screen bg-[#F4F1DE]">
       
       <header className="flex items-center justify-between px-6 py-4 bg-[#E07A5F] shadow-sm">
-        <h1 className="text-lg font-semibold tracking-wide text-white">Patas do Bem 🐾</h1>
+        <h1 className="text-lg font-semibold tracking-wide text-white">
+          Patas do Bem 🐾
+        </h1>
+
         <nav className="hidden md:flex gap-6">
           <a href="#" className="hover:opacity-80">Início</a>
           <a href="#" className="hover:opacity-80">Adotar</a>
@@ -46,9 +47,9 @@ export default function Home() {
           Encontre um amigo para a vida toda e transforme o mundo de um animal resgatado.
         </p>
 
-        <button className="bg-[#81B29A] text-white px-6 py-3 rounded-full shadow-md hover:opacity-90 transition">
+        {/* <button className="bg-[#81B29A] text-white px-6 py-3 rounded-full shadow-md hover:opacity-90 transition">
           Ver pets disponíveis
-        </button>
+        </button> */}
       </section>
 
       <section className="px-6 pb-10">
@@ -57,9 +58,14 @@ export default function Home() {
         </h2>
 
         <div className="grid gap-6 sm:grid-cols-2 md:grid-cols-3">
-          {petsMock.map((pet) => (
-            <PetCard key={pet.id} pet={pet} />
-          ))}
+          {loading ? (
+            <p>Carregando...</p>
+          ) : (
+            pets.map((pet) => {
+              console.log(pet);
+              return <PetCard key={pet.id} pet={pet} />;  
+            })
+          )}
         </div>
       </section>
 
