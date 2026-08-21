@@ -9,6 +9,6 @@
 }
 
 body {
-  font-family: sans-serif;
+  @apply font-sans text-navy;
 }
  
